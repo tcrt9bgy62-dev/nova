@@ -6,5 +6,12 @@
   "background_color": "#22282B",
   "theme_color": "#22282B",
   "lang": "fr",
-  "description": "Ton espace bien-être au quotidien."
+  "description": "Ton espace bien-être au quotidien",
+  "icons": [
+    {
+      "src": "./nova-icon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
 }
