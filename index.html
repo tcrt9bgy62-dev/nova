@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#22282B">
+  <meta name="description" content="Nova — ton espace bien-être au quotidien.">
+  <link rel="manifest" href="manifest.json">
+  <title>Nova — Bien-être au quotidien</title>
+  <style>
+    :root {
+      --bg:#22282B; --panel:#2C3438; --panel2:#34434A; --blue:#52717A;
+      --blue2:#78939A; --cream:#EEE8DE; --muted:#B7B8B2; --line:#465257;
+      --accent:#C5D0CB; --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,textarea{font:inherit}
+    .app{max-width:520px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+    header{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 18px}
+    .brand{font-size:27px;font-weight:750;letter-spacing:.5px}
+    .brand span{color:#91AAB0}
+    .eyebrow{font-size:12px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+    .date{font-size:13px;color:var(--muted);margin-top:4px}
+    .avatar{width:42px;height:42px;border-radius:15px;background:#3D5962;display:grid;place-items:center;font-size:19px}
+    .greeting{font-size:25px;font-weight:650;line-height:1.2;margin:8px 0 5px}
+    .sub{color:var(--muted);font-size:14px;line-height:1.5}
+    .hero{background:linear-gradient(140deg,#38535D,#2B3B42);border:1px solid #536D74;border-radius:26px;padding:20px;margin:20px 0}
+    .hero-top{display:flex;justify-content:space-between;align-items:center}
+    .hero h2{font-size:18px;margin:0 0 6px}
+    .hero p{margin:0;color:#D0D9D5;font-size:13px}
+    .moon{font-size:27px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}
+    .section-head h3{font-size:17px;margin:0}
+    .small{font-size:12px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
+    .card.wide{grid-column:1/-1}
+    .icon{width:36px;height:36px;border-radius:13px;background:#3C535B;display:grid;place-items:center;font-size:18px;margin-bottom:12px}
+    .card-title{font-size:14px;font-weight:650}
+    .metric{font-size:24px;font-weight:720;margin:7px 0 2px}
+    .muted{color:var(--muted);font-size:12px}
+    .progress{height:7px;border-radius:20px;background:#465257;overflow:hidden;margin-top:12px}
+    .progress span{display:block;height:100%;background:#91AAB0;border-radius:20px;width:0}
+    .action{border:0;border-radius:14px;background:#597985;color:#fff;padding:11px 14px;font-weight:650;font-size:13px}
+    .action.secondary{background:#3C4B50;color:var(--cream);border:1px solid #58666A}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .meal-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+    .meal-row:last-child{border:0;padding-bottom:0}
+    .meal-emoji{width:42px;height:42px;border-radius:14px;background:#3B494D;display:grid;place-items:center;font-size:20px}
+    .meal-name{font-size:14px;font-weight:600}
+    .meal-time{font-size:12px;color:var(--muted);margin-top:3px}
+    nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(34,40,43,.96);backdrop-filter:blur(16px);border-top:1px solid #3D484D;display:grid;grid-template-columns:repeat(5,1fr);z-index:5}
+    nav button{border:0;background:none;color:#AEB8B6;font-size:10px;padding:7px 2px;display:grid;gap:4px;justify-items:center}
+    nav button b{font-size:19px;font-weight:500}
+    nav button.active{color:#DDE8E2}
+    .screen{display:none}.screen.active{display:block}
+    .page-title{font-size:25px;font-weight:700;margin:8px 0 5px}
+    .field{display:grid;gap:7px;margin:13px 0}
+    label{font-size:13px;color:#D6D7D1}
+    input,textarea{width:100%;border:1px solid #536167;background:#252E32;color:var(--cream);border-radius:13px;padding:12px;outline:none}
+    textarea{min-height:82px;resize:vertical}
+    .empty{color:var(--muted);font-size:13px;padding:12px 0}
+    .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#E6E0D6;color:#263034;border-radius:99px;padding:10px 16px;font-size:13px;font-weight:650;display:none;z-index:10}
+    .note{font-size:11px;color:#AEB8B6;line-height:1.5;margin-top:10px}
+    @media(min-width:520px){body{background:#171D20}.app{border-left:1px solid #354147;border-right:1px solid #354147}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><div class="brand">n<span>o</span>va.</div><div class="date" id="today"></div></div>
+    <div class="avatar">✦</div>
+  </header>
+
+  <main>
+    <section class="screen active" id="home">
+      <div class="eyebrow">Ton espace bien-être</div>
+      <div class="greeting">On prend soin de soi,<br>à son rythme.</div>
+      <div class="sub">Un petit pas après l'autre. Voici ton aperçu du jour.</div>
+      <div class="hero">
+        <div class="hero-top"><div><h2>Un moment pour toi</h2><p>Comment tu te sens aujourd'hui ?</p></div><div class="moon">☾</div></div>
+        <div class="actions">
+          <button class="action" onclick="showScreen('wellness')">Faire le point</button>
+        </div>
+      </div>
+      <div class="section-head"><h3>Mon quotidien</h3><span class="small">Aujourd'hui</span></div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">💧</div><div class="card-title">Hydratation</div>
+          <div class="metric" id="waterMetric">0 ml</div><div class="muted">eau enregistrée</div>
+          <div class="progress"><span id="waterBar"></span></div>
+          <div class="actions"><button class="action secondary" onclick="addWater(250)">+ 250 ml</button></div>
+        </div>
+        <div class="card">
+          <div class="icon">🥗</div><div class="card-title">Repas</div>
+          <div class="metric" id="mealMetric">0</div><div class="muted">repas notés</div>
+          <div class="actions"><button class="action secondary" onclick="showScreen('food')">Ajouter</button></div>
+        </div>
+        <div class="card">
+          <div class="icon">😴</div><div class="card-title">Sommeil</div>
+          <div class="metric" id="sleepMetric">—</div><div class="muted">dernière nuit</div>
+          <div class="actions"><button class="action secondary" onclick="showScreen('sleep')">Renseigner</button></div>
+        </div>
+        <div class="card">
+          <div class="icon">🏃</div><div class="card-title">Activité</div>
+          <div class="metric" id="activityMetric">—</div><div class="muted">mouvement du jour</div>
+          <div class="actions"><button class="action secondary" onclick="showScreen('activity')">Ajouter</button></div>
+        </div>
+      </div>
+      <div class="section-head"><h3>Mes repas</h3><span class="small">Journal du jour</span></div>
+      <div class="card" id="homeMeals"><div class="empty">Tes repas apparaîtront ici.</div></div>
+    </section>
+
+    <section class="screen" id="food">
+      <div class="eyebrow">Alimentation</div><div class="page-title">Mon journal</div>
+      <div class="sub">Note tes repas et garde une trace de ce qui te fait du bien.</div>
+      <div class="card" style="margin-top:18px">
+        <div class="field"><label for="mealType">Moment</label><input id="mealType" placeholder="Ex. Petit-déjeuner, déjeuner…"></div>
+        <div class="field"><label for="mealDesc">Qu'as-tu mangé ?</label><textarea id="mealDesc" placeholder="Décris ton repas…"></textarea></div>
+        <button class="action" onclick="addMeal()">Enregistrer le repas</button>
+        <p class="note">L'analyse automatique d'une photo sera ajoutée dans une prochaine version, avec une solution adaptée et transparente.</p>
+      </div>
+      <div class="section-head"><h3>Historique du jour</h3></div>
+      <div class="card" id="mealList"><div class="empty">Aucun repas enregistré pour le moment.</div></div>
+    </section>
+
+    <section class="screen" id="sleep">
+      <div class="eyebrow">Récupération</div><div class="page-title">Mon sommeil</div>
+      <div class="sub">Quelques repères pour mieux comprendre ton repos.</div>
+      <div class="card" style="margin-top:18px">
+        <div class="field"><label for="sleepHours">Durée de sommeil (heures)</label><input id="sleepHours" type="number" min="0" max="24" step=".5" placeholder="Ex. 8"></div>
+        <div class="field"><label for="sleepNote">Comment s'est passée ta nuit ?</label><textarea id="sleepNote" placeholder="Reposante, agitée, réveils…"></textarea></div>
+        <button class="action" onclick="saveSleep()">Enregistrer</button>
+      </div>
+      <div class="card" style="margin-top:12px"><div class="card-title">Mon dernier suivi</div><div class="metric" id="sleepDetail">Pas encore renseigné</div><div class="muted" id="sleepComment"></div></div>
+    </section>
+
+    <section class="screen" id="activity">
+      <div class="eyebrow">Mouvement</div><div class="page-title">Mon activité</div>
+      <div class="sub">Toutes les formes de mouvement comptent : sport, marche ou activité quotidienne.</div>
+      <div class="card" style="margin-top:18px">
+        <div class="field"><label for="activityType">Activité</label><input id="activityType" placeholder="Ex. Marche, football, course…"></div>
+        <div class="field"><label for="activityDuration">Durée (minutes)</label><input id="activityDuration" type="number" min="0" placeholder="Ex. 30"></div>
+        <button class="action" onclick="saveActivity()">Enregistrer</button>
+      </div>
+      <div class="card" style="margin-top:12px"><div class="card-title">Aujourd'hui</div><div class="metric" id="activityDetail">Aucune activité</div><div class="muted" id="activityComment"></div></div>
+    </section>
+
+    <section class="screen" id="wellness">
+      <div class="eyebrow">Équilibre</div><div class="page-title">Mon humeur</div>
+      <div class="sub">Pas besoin d'avoir une journée parfaite. Juste prendre un instant pour faire le point.</div>
+      <div class="card" style="margin-top:18px">
+        <div class="card-title">Comment tu te sens ?</div>
+        <div class="actions" style="margin-top:16px">
+          <button class="action secondary" onclick="saveMood('😊 Bien')">😊 Bien</button>
+          <button class="action secondary" onclick="saveMood('😌 Calme')">😌 Calme</button>
+          <button class="action secondary" onclick="saveMood('😐 Mitigé')">😐 Mitigé</button>
+          <button class="action secondary" onclick="saveMood('😮‍💨 Fatigué')">😮‍💨 Fatigué</button>
+        </div>
+        <div class="field"><label for="moodNote">Une pensée à garder (facultatif)</label><textarea id="moodNote" placeholder="Ce qui t'a marqué aujourd'hui…"></textarea></div>
+        <button class="action" onclick="saveMoodNote()">Enregistrer ma note</button>
+      </div>
+      <div class="card" style="margin-top:12px"><div class="card-title">Mon dernier état d'esprit</div><div class="metric" id="moodDetail">—</div><div class="muted" id="moodComment"></div></div>
+    </section>
+  </main>
+</div>
+
+<nav>
+  <button class="active" data-screen="home" onclick="showScreen('home')"><b>⌂</b>Accueil</button>
+  <button data-screen="food" onclick="showScreen('food')"><b>◒</b>Repas</button>
+  <button data-screen="sleep" onclick="showScreen('sleep')"><b>☾</b>Sommeil</button>
+  <button data-screen="activity" onclick="showScreen('activity')"><b>⌁</b>Activité</button>
+  <button data-screen="wellness" onclick="showScreen('wellness')"><b>✧</b>Bien-être</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='nova-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{}');
+state.water=state.water||0; state.meals=state.meals||[];
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render();}
+function todayKey(){return new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});}
+document.getElementById('today').textContent=todayKey();
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',1900);}
+function addWater(ml){state.water+=ml;persist();toast('Hydratation enregistrée 💧');}
+function addMeal(){
+ const type=document.getElementById('mealType').value.trim();
+ const desc=document.getElementById('mealDesc').value.trim();
+ if(!type||!desc){toast('Ajoute un moment et une description');return;}
+ state.meals.unshift({type,desc,time:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})});
+ document.getElementById('mealType').value='';document.getElementById('mealDesc').value='';
+ persist();toast('Repas ajouté 🥗');
+}
+function saveSleep(){
+ const h=parseFloat(document.getElementById('sleepHours').value);
+ if(!Number.isFinite(h)||h<=0||h>24){toast('Indique une durée valide');return;}
+ state.sleep={hours:h,note:document.getElementById('sleepNote').value.trim()};
+ persist();toast('Sommeil enregistré');
+}
+function saveActivity(){
+ const type=document.getElementById('activityType').value.trim();
+ const mins=parseInt(document.getElementById('activityDuration').value,10);
+ if(!type||!Number.isFinite(mins)||mins<=0){toast('Complète les deux champs');return;}
+ state.activity={type,mins};persist();toast('Activité enregistrée');
+}
+function saveMood(value){state.mood=value;persist();toast('Humeur enregistrée');}
+function saveMoodNote(){state.moodNote=document.getElementById('moodNote').value.trim();persist();toast('Note enregistrée');}
+function render(){
+ document.getElementById('waterMetric').textContent=state.water.toLocaleString('fr-FR')+' ml';
+ document.getElementById('waterBar').style.width=Math.min(100,state.water/2000*100)+'%';
+ document.getElementById('mealMetric').textContent=state.meals.length;
+ const list=state.meals.length?state.meals.map(m=>`<div class="meal-row"><div class="meal-emoji">🥣</div><div><div class="meal-name">${escapeHtml(m.type)}</div><div class="meal-time">${escapeHtml(m.time)} · ${escapeHtml(m.desc)}</div></div></div>`).join(''):'<div class="empty">Aucun repas enregistré pour le moment.</div>';
+ document.getElementById('mealList').innerHTML=list;document.getElementById('homeMeals').innerHTML=list;
+ if(state.sleep){document.getElementById('sleepMetric').textContent=state.sleep.hours+' h';document.getElementById('sleepDetail').textContent=state.sleep.hours+' heures';document.getElementById('sleepComment').textContent=state.sleep.note||'Aucune note';}
+ if(state.activity){document.getElementById('activityMetric').textContent=state.activity.mins+' min';document.getElementById('activityDetail').textContent=state.activity.type;document.getElementById('activityComment').textContent=state.activity.mins+' minutes';}
+ if(state.mood){document.getElementById('moodDetail').textContent=state.mood;document.getElementById('moodComment').textContent=state.moodNote||'';}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>

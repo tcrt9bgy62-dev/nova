@@ -1,0 +1,10 @@
+{
+  "name": "Nova — Bien-être au quotidien",
+  "short_name": "Nova",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#22282B",
+  "theme_color": "#22282B",
+  "lang": "fr",
+  "description": "Ton espace bien-être au quotidien."
+}
